@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service — MyMoney Tracker</title>
+<meta name="description" content="Terms of Service for MyMoney Tracker, the offline-first expense tracking app for Android.">
+<style>
+  :root {
+    --bg: #f4f6f3;
+    --surface: #ffffff;
+    --surface-2: #eef1ec;
+    --text: #1b2530;
+    --muted: #5d6878;
+    --accent: #2e7d6b;
+    --accent-strong: #256a5b;
+    --accent-soft: #e2efe9;
+    --border: #e0e5df;
+    --shadow: 0 1px 3px rgba(20, 30, 25, 0.07), 0 8px 24px rgba(20, 30, 25, 0.05);
+    --radius: 14px;
+  }
+  html[data-theme="dark"] {
+    --bg: #12161a;
+    --surface: #1a2026;
+    --surface-2: #20262d;
+    --text: #e7ebef;
+    --muted: #98a3af;
+    --accent: #5cb8a0;
+    --accent-strong: #6fcaaf;
+    --accent-soft: #1e2e29;
+    --border: #2b333b;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+  #progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: var(--accent); z-index: 60;
+    transition: width 0.1s linear;
+  }
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1060px; margin: 0 auto; padding: 10px 20px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .nav .mark {
+    width: 38px; height: 38px; border-radius: 11px;
+    background: var(--accent); display: flex; align-items: center;
+    justify-content: center; flex: none;
+  }
+  .nav .mark svg { width: 21px; height: 21px; }
+  .nav .title { font-weight: 700; letter-spacing: -0.01em; }
+  .nav .title small { display: block; font-weight: 400; color: var(--muted); font-size: 0.72rem; }
+  .nav .spacer { flex: 1; }
+  .nav a.item { color: var(--muted); text-decoration: none; font-size: 0.88rem; padding: 6px 10px; border-radius: 8px; }
+  .nav a.item:hover, .nav a.item.active { color: var(--text); background: var(--surface-2); }
+  .theme-btn {
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    width: 38px; height: 38px; border-radius: 10px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; font-size: 1rem;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+  .hero { max-width: 1060px; margin: 0 auto; padding: 52px 20px 8px; }
+  .hero .badge {
+    display: inline-block; background: var(--accent-soft); color: var(--accent);
+    border-radius: 999px; padding: 4px 14px; font-size: 0.8rem; font-weight: 600;
+  }
+  .hero h1 { font-size: clamp(1.9rem, 4.5vw, 2.7rem); margin: 14px 0 8px; letter-spacing: -0.02em; line-height: 1.15; }
+  .hero .sub { color: var(--muted); max-width: 640px; font-size: 1.02rem; }
+  .hero .updated { color: var(--muted); font-size: 0.82rem; margin-top: 10px; }
+  .layout {
+    max-width: 1060px; margin: 34px auto 0; padding: 0 20px;
+    display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start;
+  }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .toc { display: none; } }
+  .toc { position: sticky; top: 86px; }
+  .toc a {
+    display: block; padding: 6px 12px; margin: 2px 0; border-radius: 8px;
+    color: var(--muted); text-decoration: none; font-size: 0.86rem;
+    border-left: 2px solid transparent;
+  }
+  .toc a:hover { color: var(--text); background: var(--surface-2); }
+  .toc a.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  article {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 34px clamp(20px, 4vw, 40px) 40px; box-shadow: var(--shadow);
+  }
+  h2 {
+    font-size: 1.18rem; margin: 2.4rem 0 0.7rem; letter-spacing: -0.01em;
+  }
+  h2:first-of-type { margin-top: 0.4rem; }
+  h3 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
+  p, li { font-size: 0.95rem; }
+  ul, ol { padding-left: 1.3rem; }
+  li::marker { color: var(--accent); }
+  .card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 4px 18px; margin: 1rem 0;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 4px 0; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  a { color: var(--accent); text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  code {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px;
+    padding: 1px 7px; font-size: 0.85em;
+  }
+  .contact-card {
+    background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    border-radius: var(--radius); padding: 18px 22px; margin: 1.6rem 0 0;
+  }
+  .contact-card p { margin: 4px 0; }
+  footer {
+    max-width: 1060px; margin: 40px auto 0; padding: 20px 20px 48px;
+    color: var(--muted); font-size: 0.84rem; text-align: center;
+  }
+  footer code { background: none; border: none; }
+  #toTop {
+    position: fixed; right: 22px; bottom: 22px; z-index: 40;
+    width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); cursor: pointer; font-size: 1.05rem;
+    box-shadow: var(--shadow); opacity: 0; pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  #toTop.show { opacity: 1; pointer-events: auto; }
+  #toTop:hover { transform: translateY(-2px); border-color: var(--accent); }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v10M9.5 9.5c0-.8 1-1.5 2.5-1.5s2.5.7 2.5 1.5-1 1.5-2.5 1.5-2.5.7-2.5 1.5 1 1.5 2.5 1.5 2.5-.7 2.5-1.5"/>
+      </svg>
+    </div>
+    <div class="title">MyMoney Tracker<small>Terms of Service</small></div>
+    <div class="spacer"></div>
+    <a class="item" href="index.html">← Privacy Policy</a>
+    <a class="item" href="#subscriptions">Premium</a>
+    <a class="item" href="#termination">Termination</a>
+    <a class="item" href="#contact">Contact</a>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <span class="badge">Terms of Service</span>
+  <h1>Simple terms for a simple app.</h1>
+  <p class="sub">
+    Use MyMoney Tracker to track your own money. Don't misuse the service. Your data
+    is governed by our <a href="index.html">Privacy Policy</a>; these terms govern the
+    app itself and any premium subscription.
+  </p>
+  <p class="updated">Last updated: December 12, 2026</p>
+</div>
+
+<div class="layout">
+  <aside class="toc" id="toc">
+    <a href="#agreement">1. Agreement</a>
+    <a href="#service">2. The service</a>
+    <a href="#accounts">3. Accounts</a>
+    <a href="#subscriptions">4. Premium &amp; subscriptions</a>
+    <a href="#acceptable-use">5. Acceptable use</a>
+    <a href="#data">6. Your data</a>
+    <a href="#ip">7. Intellectual property</a>
+    <a href="#disclaimer">8. Financial disclaimer</a>
+    <a href="#liability">9. Limitation of liability</a>
+    <a href="#termination">10. Termination</a>
+    <a href="#changes">11. Changes</a>
+    <a href="#law">12. Governing law</a>
+    <a href="#contact">13. Contact</a>
+  </aside>
+
+  <article>
+    <h2 id="agreement">1. Agreement <a href="#agreement" style="float:right; opacity:.35; text-decoration:none; color: var(--accent);">#</a></h2>
+    <p>
+      These Terms of Service ("Terms") are an agreement between you and
+      <strong>monarchlabs</strong> ("we", "us") governing your use of the MyMoney
+      Tracker Android app and its optional cloud services. By installing or using the
+      app, you accept these Terms. If you don't agree, don't use the app.
+    </p>
+
+    <h2 id="service">2. The service <a href="#service" style="float:right; opacity:.35; text-decoration:none; color: var(--accent);">#</a></h2>
+    <p>
+      MyMoney Tracker lets you record and track personal expenses, income, accounts,
+      categories and budgets on your device, with optional cloud backup and sync.
+      Core features work offline without an account.
+    </p>
+    <ul>
+      <li><strong>Free features:</strong> expense tracking, accounts (up to 15), categories, budgets, any-month history.</li>
+      <li><strong>Premium features:</strong> cloud sync and backup, Trends analytics, CSV export.</li>
+    </ul>
+    <p>
+      We may add, change or remove features over time. Where a removal materially
+      affects a paid feature you subscribed to, we will notify you in advance.
+    </p>
+
+    <h2 id="accounts">3. Accounts <a href="#accounts" style="float:right; opacity:.35; text-decoration:none; color: var(--accent);">#</a></h2>
+    <ul>
+      <li>An account (email + password) is only required for cloud sync.</li>
+      <li>You are responsible for keeping your password secure.</li>
+      <li>You may delete your account from within the app at any time; this removes your synced cloud data.</li>
+      <li>Accounts are personal — don't share them or use them for anyone other than yourself.</li>
+    </ul>
+
+    <h2 id="subscriptions">4. Premium and subscriptions <a href="#subscriptions" style="float:right; opacity:.35; text-decoration:none; color: var(--accent);">#</a></h2>
+    <ul>
+      <li>
+        Premium is offered as an auto-renewing subscription billed through
+        <strong>Google Play Billing</strong> (processed by Google; payment handling and
+        receipts are managed by Google Play on your payment method).
+      </li>
+      <li>Subscriptions renew automatically unless cancelled before the renewal date in your Google Play subscription settings.</li>
+      <li>Refunds and cancellations follow <strong>Google Play's refund policies</strong>, including EU/UK statutory withdrawal rights.</li>
+      <li>
+        If a subscription lapses, premium features (cloud sync, Trends, CSV export)
+        stop, but your data is never deleted by us — the app keeps working with local
+        data only.
+      </li>
+    </ul>
+
+    <h2 id="acceptable-use">5. Acceptable use <a href="#acceptable-use" style="float:right; opacity:.35; text-decoration:none; color: var(--accent);">#</a></h2>
+    <p>You agree not to:</p>
+    <ul>
+      <li>use the service for unlawful purposes or to store unlawful content;</li>
+      <li>reverse engineer, decompile or create derivative works of the app beyond what law permits;</li>
+      <li>interfere with the cloud service, other users, or its security measures;</li>
+      <li>resell, redistribute, or commercialize the app or cloud service without written permission.</li>
+    </ul>
+
+    <h2 id="data">6. Your data <a href="#data" style="float:right; opacity:.35; text-decoration:none; color: var(--accent);">#</a></h2>
+    <p>
+      You keep all rights to the data you enter. We only process it to provide the
+      service, as described in the
+      <a href="index.html">Privacy Policy</a>. You can export your data (CSV) at any
+      time from the app.
+    </p>
+
+    <h2 id="ip">7. Intellectual property <a href="#ip" style="float:right; opacity:.35; text-decoration:none; color: var(--accent);">#</a></h2>
+    <p>
+      The app, its design, code and branding are owned by monarchlabs and protected by
+      copyright and other laws. You own your content; we own the app.
+    </p>
+
+    <h2 id="disclaimer">8. Financial disclaimer <a href="#disclaimer" style="float:right; opacity:.35; text-decoration:none; color: var(--accent);">#</a></h2>
+    <p>
+      <strong>MyMoney Tracker is a record-keeping tool, not financial advice.</strong>
+      Balances, budgets and insights are derived from the data you enter. While we work
+      hard on correctness, we cannot guarantee the app is error-free or suitable for
+      accounting, tax or investment decisions. Verify anything important independently.
+    </p>
+
+    <h2 id="liability">9. Limitation of liability <a href="#liability" style="float:right; opacity:.35; text-decoration:none; color: var(--accent);">#</a></h2>
+    <p>
+      To the maximum extent permitted by law, the app is provided "as is" without
+      warranties of any kind, and monarchlabs is not liable for indirect, incidental or
+      consequential damages, or for data loss. Nothing in these Terms limits liability
+      for gross negligence, intent, or anything else that cannot legally be limited.
+      Mandatory consumer protections under the laws of your country of residence remain
+      unaffected.
+    </p>
+
+    <h2 id="termination">10. Termination <a href="#termination" style="float:right; opacity:.35; text-decoration:none; color: var(--accent);">#</a></h2>
+    <p>
+      You can stop using the app and delete your account at any time. We may suspend or
+      terminate accounts that violate these Terms — with notice where practicable. On
+      termination, your cloud data is deleted as described in the
+      <a href="index.html">Privacy Policy</a>.
+    </p>
+
+    <h2 id="changes">11. Changes to these Terms <a href="#changes" style="float:right; opacity:.35; text-decoration:none; color: var(--accent);">#</a></h2>
+    <p>
+      We may update these Terms as the app evolves. The date above changes with every
+      revision, and significant changes affecting paid features will be announced in
+      advance through the app or this page. Continuing to use the app after changes take
+      effect means you accept the updated Terms.
+    </p>
+
+    <h2 id="law">12. Governing law <a href="#law" style="float:right; opacity:.35; text-decoration:none; color: var(--accent);">#</a></h2>
+    <p>
+      These Terms are governed by the laws of India. Courts in Telangana, India have
+      exclusive jurisdiction, without affecting mandatory consumer-protection rules of
+      your country of residence.
+    </p>
+
+    <h2 id="contact">13. Contact <a href="#contact" style="float:right; opacity:.35; text-decoration:none; color: var(--accent);">#</a></h2>
+    <div class="contact-card">
+      <p><strong>monarchlabs</strong></p>
+      <p><a href="mailto:monarchlabsapps@gmail.com">monarchlabsapps@gmail.com</a></p>
+      <p style="color: var(--muted); font-size: 0.85rem;">We aim to respond within a few business days.</p>
+    </div>
+  </article>
+</div>
+
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<footer>
+  MyMoney Tracker · package <code>com.monarchlabs.expensetracker.app</code> ·
+  <a href="index.html">Privacy Policy</a> · hosted on GitHub Pages
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var root = document.documentElement;
+  var btn = document.getElementById("themeBtn");
+  var stored = null;
+  try { stored = localStorage.getItem("theme"); } catch (e) {}
+  var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  apply(stored || (systemDark ? "dark" : "light"));
+
+  function apply(mode) {
+    root.setAttribute("data-theme", mode);
+    btn.textContent = mode === "dark" ? "☀️" : "🌙";
+  }
+  btn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    apply(next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  var bar = document.getElementById("progress");
+  var toTop = document.getElementById("toTop");
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    toTop.classList.toggle("show", h.scrollTop > 500);
+  }
+  toTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  function spy() {
+    var fromTop = window.scrollY + 110;
+    var current = sections[0];
+    sections.forEach(function (s) { if (s && s.offsetTop <= fromTop) current = s; });
+    links.forEach(function (a) {
+      a.classList.toggle("active", current && a.getAttribute("href") === "#" + current.id);
+    });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+})();
+</script>
+</body>
+</html>
