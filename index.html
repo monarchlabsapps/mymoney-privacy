@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — MyMoney Tracker</title>
+<meta name="description" content="Privacy policy for MyMoney Tracker, the offline-first expense tracking app for Android.">
+<style>
+  :root {
+    --bg: #f6f7f4;
+    --surface: #ffffff;
+    --text: #1c2430;
+    --muted: #5b6675;
+    --accent: #2e7d6b;
+    --accent-soft: #e3efe9;
+    --border: #e2e6e2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181c;
+      --surface: #1c2127;
+      --text: #e8ebee;
+      --muted: #9aa5b1;
+      --accent: #5cb8a0;
+      --accent-soft: #1f2f2a;
+      --border: #2a3138;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  header.site {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .mark svg { width: 24px; height: 24px; }
+  .brand h1 { margin: 0; font-size: 1.25rem; }
+  .brand p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+  h2 {
+    font-size: 1.15rem;
+    margin: 2.2rem 0 0.6rem;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
+  p, li { font-size: 0.95rem; }
+  ul { padding-left: 1.3rem; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin: 1rem 0;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 2px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .updated { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+  a { color: var(--accent); }
+  footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
+  @media print { body { background: #fff; } .page { padding: 0; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="site">
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v10M9.5 9.5c0-.8 1-1.5 2.5-1.5s2.5.7 2.5 1.5-1 1.5-2.5 1.5-2.5.7-2.5 1.5 1 1.5 2.5 1.5 2.5-.7 2.5-1.5"/>
+      </svg>
+    </div>
+    <div class="brand">
+      <h1>MyMoney Tracker</h1>
+      <p>Offline-first expense tracking · Android</p>
+    </div>
+  </header>
+
+  <span class="badge">Privacy Policy</span>
+  <p class="updated">Last updated: December 12, 2026</p>
+
+  <p>
+    <strong>MyMoney Tracker</strong> ("the app", "we", "us") respects your privacy.
+    This policy explains — in plain language — what data the app handles, where it
+    lives, and how you stay in control of it. The short version: <strong>your financial
+    data belongs to you.</strong> It stays on your device unless <em>you</em> choose to
+    create an account and turn on cloud sync, and we never sell or share it.
+  </p>
+
+  <h2>1. Who we are</h2>
+  <p>
+    MyMoney Tracker is an Android expense-tracking app developed and operated by
+    <strong>monarchlabs</strong>. Questions about this policy or your data can be sent to
+    <a href="mailto:your-email@example.com">your-email@example.com</a>
+    <!-- Replace with your real contact email before publishing. -->
+  </p>
+
+  <h2>2. What data the app handles</h2>
+
+  <div class="card">
+    <table>
+      <tr><th>Data</th><th>Where it lives</th><th>Why</th></tr>
+      <tr>
+        <td>Expense data (transactions, accounts, categories, budgets)</td>
+        <td>On your device always; in cloud only if you enable sync</td>
+        <td>The core feature — tracking your money</td>
+      </tr>
+      <tr>
+        <td>Email address</td>
+        <td>Supabase (app account)</td>
+        <td>Signing in to cloud sync</td>
+      </tr>
+      <tr>
+        <td>Synced expense data</td>
+        <td>Supabase cloud database</td>
+        <td>Backing up and restoring across devices — premium feature only</td>
+      </tr>
+      <tr>
+        <td>Preferences (currency, theme, last-used account)</td>
+        <td>On your device</td>
+        <td>App settings</td>
+      </tr>
+    </table>
+  </div>
+
+  <p>
+    The app does <strong>not</strong> collect or use: location, contacts, photos,
+    advertising identifiers, or any device fingerprinting. There are no ads and no
+    third-party analytics or tracking SDKs.
+  </p>
+
+  <h2>3. Guest mode and cloud sync</h2>
+  <ul>
+    <li>
+      <strong>Guest / offline use:</strong> the app works fully without any account.
+      All data stays on your device and nothing leaves it.
+    </li>
+    <li>
+      <strong>Cloud sync (optional, premium):</strong> if you create an account, your
+      expense data is copied to our cloud database (hosted on Supabase) so it is backed
+      up and available on your other devices. Free accounts keep all data on-device.
+    </li>
+    <li>
+      Cloud access is protected by row-level security: your rows are visible only to
+      your own authenticated account, and data is encrypted in transit (TLS) and at rest.
+    </li>
+  </ul>
+
+  <h2>4. Data sharing</h2>
+  <p>
+    <strong>We do not sell, rent, or share your data with anyone.</strong> No advertising
+    networks, no data brokers, no trackers. The only processor involved is
+    <a href="https://supabase.com/privacy" rel="noopener">Supabase</a>, which hosts the
+    cloud database and authentication service used by the optional sync feature.
+  </p>
+
+  <h2>5. Data retention and deletion</h2>
+  <ul>
+    <li><strong>Local data</strong> is removed when you uninstall the app (or clear its storage).</li>
+    <li>
+      <strong>Delete account:</strong> deleting your account from within the app removes
+      all of your synced data from our cloud database. The account record itself is then
+      removed from our authentication system within a short period.
+    </li>
+    <li>Supabase retains encrypted database backups for a short operational window; deleted data ages out of those backups automatically.</li>
+  </ul>
+
+  <h2>6. Permissions</h2>
+  <ul>
+    <li><strong>Internet</strong> — used only for optional cloud sync and account sign-in.</li>
+    <li>No other sensitive permissions are requested.</li>
+  </ul>
+
+  <h2>7. Children's privacy</h2>
+  <p>
+    The app is a general-audience personal finance tool and is not directed at children
+    under 13. We do not knowingly collect data from children. If you believe a child has
+    provided data, contact us and we will delete it.
+  </p>
+
+  <h2>8. Your rights</h2>
+  <p>
+    Depending on your region (GDPR, and similar laws), you can access, correct, export,
+    or delete your data. In practice: your data is exportable from the app (CSV export),
+    deletable per-row, and deleting your account removes everything from the cloud. Write
+    to us for anything else and we will help.
+  </p>
+
+  <h2>9. Changes to this policy</h2>
+  <p>
+    If the app's data handling changes, this page will be updated and the date above
+    revised. Material changes will also be highlighted in the app's release notes.
+  </p>
+
+  <h2>10. Contact</h2>
+  <p>
+    monarchlabs — <a href="mailto:your-email@example.com">your-email@example.com</a>
+    <!-- Replace with your real contact email before publishing. -->
+  </p>
+
+  <footer>
+    MyMoney Tracker · package <code>com.monarchlabs.expensetracker.app</code> ·
+    This page is served via GitHub Pages.
+  </footer>
+
+</div>
+</body>
+</html>
