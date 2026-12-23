@@ -294,12 +294,32 @@
       </li>
     </ul>
 
+    <h2 id="purchases">Purchases (optional premium) <a class="anchor" href="#purchases">#</a></h2>
+    <ul>
+      <li>
+        Premium is sold as a one-time purchase processed entirely by
+        <a href="https://play.google.com/card-payment-privacy" rel="noopener">Google Play</a>.
+        We never see your payment card or billing details.
+      </li>
+      <li>
+        To unlock premium on your account we receive the purchase token from Google Play,
+        verify it with Google, and link it to your app account. The linked purchase plus a
+        "premium" flag is all we store about it.
+      </li>
+      <li>
+        Restore purchases anytime: sign in with the same account and tap
+        <em>Restore purchases</em> — the purchase lives with your Google account, not your device.
+      </li>
+    </ul>
+
     <h2 id="sharing">4. Data sharing <a class="anchor" href="#sharing">#</a></h2>
     <p>
       <strong>We do not sell, rent, or share your data with anyone.</strong> No advertising
-      networks, no data brokers, no trackers. The only processor involved is
+      networks, no data brokers, no trackers. The only processors involved are
       <a href="https://supabase.com/privacy" rel="noopener">Supabase</a>, which hosts the
-      cloud database and authentication service used by the optional sync feature.
+      cloud database and authentication service used by the optional sync feature, and
+      Google Play, which processes purchases and payment (we receive only the purchase
+      token needed to verify premium).
     </p>
 
     <h2 id="deletion">5. Data retention and deletion <a class="anchor" href="#deletion">#</a></h2>
@@ -313,6 +333,12 @@
       <li>
         Supabase retains encrypted database backups for a short operational window; deleted
         data ages out of those backups automatically.
+      </li>
+      <li>
+        Deleting your account also removes the premium entitlement. The purchase itself stays
+        tied to your Google account (refund requests go through
+        <a href="https://play.google.com/store/account/orders" rel="noopener">Google Play</a>),
+        so signing up again and tapping <em>Restore purchases</em> re-links it.
       </li>
     </ul>
 
@@ -356,7 +382,7 @@
 <button id="toTop" aria-label="Back to top">↑</button>
 
 <footer>
-  MyMoney Tracker · <a href="terms.html">Terms of Service</a> · package <code>com.monarchlabs.expensetracker.app</code> · hosted on GitHub Pages
+  MyMoney Tracker · <a href="terms.html">Terms of Service</a> · package <code>com.monarchlabs.mymoneytracker.app</code> · hosted on GitHub Pages
 </footer>
 
 <script>
